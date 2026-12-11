@@ -1,0 +1,27 @@
+# AWS Amplify Hosting build settings for self-hosted giscus.
+# Setup guide: AMPLIFY.md
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Amplify runs the Next.js server on the same Node major version used
+        # to build, and only supports Node 20+ for SSR apps.
+        - nvm install 22
+        - nvm use 22
+        - corepack enable
+        # MathJax and its helpers are git submodules served from public/.
+        - git submodule update --init --depth 1
+        - yarn install --frozen-lockfile
+    build:
+      commands:
+        - bash amplify/write-env.sh
+        - yarn build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*

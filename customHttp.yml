@@ -1,0 +1,12 @@
+# AWS Amplify Hosting custom headers.
+# The standard giscus embed loads client.js with crossorigin="anonymous", which
+# needs a CORS header. Vercel adds one to static files; Amplify doesn't.
+customHeaders:
+  - pattern: '/client.js'
+    headers:
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
+  - pattern: '/default.css'
+    headers:
+      - key: 'Access-Control-Allow-Origin'
+        value: '*'
